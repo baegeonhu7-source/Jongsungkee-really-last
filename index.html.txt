@@ -1,0 +1,768 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>종현이 성기 키우기</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            font-family: 'Arial', sans-serif;
+            overflow-y: auto;
+            position: relative;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid #d2d2d7;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: border-color 0.5s ease, box-shadow 0.5s ease, background 0.5s ease;
+        }
+
+        .main-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #1d1d1f;
+            text-align: center;
+            margin: 0 0 2px 0;
+            text-shadow: none;
+            letter-spacing: -0.5px;
+            transition: color 0.5s ease;
+            line-height: 1.3;
+            white-space: nowrap; /* 무조건 한 줄로 표시 */
+        }
+
+        .start-submsg {
+            font-size: 0.85rem;
+            color: #6e6e73;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .environment-tag {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #6e6e73;
+            margin-bottom: 12px;
+            transition: color 0.5s ease;
+        }
+
+        .title-image {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d2d2d7;
+            margin-bottom: 12px;
+            object-fit: cover;
+        }
+
+        .length-display {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #0066cc;
+            text-shadow: none;
+            margin-bottom: 2px;
+            transition: color 0.5s ease;
+        }
+
+        .stats-display {
+            font-size: 0.85rem;
+            color: #515154;
+            margin-bottom: 12px;
+            transition: color 0.5s ease;
+        }
+
+        .bar-container {
+            width: 100px;
+            height: 250px;
+            background: #e5e5ea;
+            border: 2px solid #c7c7cc;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 6px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+
+        .flesh-bar {
+            width: 48px;
+            height: 1px;
+            background-color: #ffccb3;
+            border-radius: 24px 24px 6px 6px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+            transition: height 0.03s ease-out;
+            position: relative;
+        }
+
+        .fever-status {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ff2d55;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .click-btn {
+            width: 100%;
+            height: 58px;
+            background: linear-gradient(180deg, #007aff 0%, #0056b3 100%);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
+            touch-action: manipulation;
+            transition: transform 0.02s, background 0.1s;
+            margin-bottom: 12px;
+        }
+
+        .click-btn:active {
+            transform: scale(0.95);
+            background: linear-gradient(180deg, #0056b3 0%, #003d80 100%);
+        }
+
+        .click-btn.fever-active {
+            background: linear-gradient(180deg, #ff0055 0%, #990033 100%) !important;
+            box-shadow: 0 0 15px #ff0055 !important;
+            animation: pulse 0.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+
+        .shop {
+            width: 100%;
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 1px solid #e5e5ea;
+            padding-top: 12px;
+            padding-right: 4px;
+            transition: border-color 0.5s ease;
+        }
+
+        .shop::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .shop::-webkit-scrollbar-thumb {
+            background: #007aff;
+            border-radius: 3px;
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            background: #f2f2f7;
+            border: 1px solid #007aff;
+            border-radius: 6px;
+            color: #1d1d1f;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .upgrade-btn.locked {
+            border: 1px solid #ff4d4d !important;
+            background: #2a1a1a !important;
+            color: #ff9999 !important;
+            cursor: not-allowed;
+        }
+
+        body.white-theme .upgrade-btn.locked {
+            background: #ffe5e5 !important;
+            color: #d70015 !important;
+        }
+
+        .upgrade-btn.locked .upgrade-sub {
+            color: #ff6666 !important;
+        }
+
+        body.white-theme .upgrade-btn.locked .upgrade-sub {
+            color: #ff3b30 !important;
+        }
+
+        .upgrade-info {
+            text-align: left;
+        }
+
+        .upgrade-sub {
+            font-size: 0.75rem;
+            color: #007aff;
+            display: block;
+            margin-top: 2px;
+            transition: color 0.5s ease;
+        }
+
+        .celebration-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .celebration-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .celebration-box {
+            background: #ffffff;
+            border: 3px solid #007aff;
+            border-radius: 12px;
+            padding: 20px;
+            width: 85%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .celebration-overlay.active .celebration-box {
+            transform: scale(1);
+        }
+
+        .celebration-title {
+            color: #007aff;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .celebration-msg {
+            color: #1d1d1f;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .celebration-close {
+            background: #007aff;
+            border: none;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="white-theme">
+
+<div class="container" id="gameContainer">
+    <h1 class="main-title" id="mainTitle">종현이 성기 키우기에 오신것을 환영합니다</h1>
+    <div class="start-submsg" id="startSubmsg">클릭하여 시작</div>
+
+    <div class="environment-tag" id="envTag">⚪ 현재 위치: 없음</div>
+
+    <img src="title.png" alt="종현이 성기 키우기" class="title-image" id="titleImage" onerror="this.style.display='none'">
+
+    <div class="length-display" id="lengthDisplay">없음</div>
+    <div class="stats-display" id="statsDisplay">(클릭당: +0.1 mm | 초당: +0 mm)</div>
+
+    <div class="bar-container" id="barContainer">
+        <div class="flesh-bar" id="fleshBar"></div>
+    </div>
+
+    <div class="fever-status" id="feverStatus">⚡ 피버 충전 중... [ 0 / 5000 ]</div>
+
+    <button class="click-btn" id="clickBtn">키우기 (클릭!)</button>
+
+    <div class="shop" id="shopContainer"></div>
+</div>
+
+<div class="celebration-overlay" id="celebrationOverlay">
+    <div class="celebration-box" id="celebrationBox">
+        <div class="celebration-title">🎉 종현이의 대환호! 🎉</div>
+        <div class="celebration-msg" id="celebrationMsg">종현이가 기뻐합니다!</div>
+        <button class="celebration-close" id="celebrationBtn" onclick="closeCelebration()">계속 키우기</button>
+    </div>
+</div>
+
+<script>
+    let lengthInMm = 0;
+    let hasStarted = false;
+    let baseClickGrowth = 0.1;
+
+    let clickCount = 0;
+    let isFever = false;
+    let feverTimer = null;
+    let feverTimeLeft = 0;
+
+    const upgrades = [];
+    let curBaseCost = 15;
+    let curBaseAmount = 0.1;
+
+    for (let i = 1; i <= 1000; i++) {
+        const isClickUpgrade = (i % 2 === 0);
+        
+        upgrades.push({
+            id: i,
+            type: isClickUpgrade ? 'click' : 'auto',
+            cost: Math.floor(curBaseCost),
+            value: Number(curBaseAmount.toFixed(2)),
+            count: 0
+        });
+        
+        if (i < 10) {
+            curBaseCost *= 1.35;
+            curBaseAmount *= 1.3;
+        } else if (i === 10) {
+            curBaseCost = 50000; 
+            curBaseAmount = 250;
+        } else {
+            curBaseCost *= 1.85;
+            curBaseAmount *= 1.7;
+        }
+    }
+
+    const MM_IN_CM = 10;
+    const MM_IN_M = 1000;
+    const MM_IN_KM = 1000000;
+    const MM_IN_MM_MEGA = 1000000000;
+    const MM_IN_LD = 384400000000;
+    const MM_IN_GM_GIGA = 1000000000000;
+    const MM_IN_TM_TERA = 1000000000000000;
+    const MM_IN_AU = 149597870700000;
+    const MM_IN_LY = 9.461e+18;
+    const MM_IN_PC = 3.086e+19;
+    const MM_IN_UNIVERSE = 8.8e+29;
+
+    const whiteTheme = {
+        envText: "⚪ 현재 위치: 없음",
+        bg: "#f5f5f7",
+        containerBg: "#ffffff",
+        accent: "#007aff",
+        titleColor: "#1d1d1f",
+        textColor: "#1d1d1f",
+        lengthColor: "#0066cc",
+        statsColor: "#515154",
+        barBg: "#e5e5ea",
+        barBorder: "#c7c7cc",
+        shopBg: "#f2f2f7",
+        btnGradient: "linear-gradient(180deg, #007aff 0%, #0056b3 100%)",
+        btnShadow: "0 4px 10px rgba(0, 122, 255, 0.3)"
+    };
+
+    const themeSettings = [
+        { limit: 0, envText: "🟤 현재 위치: 땅바닥 (mm)", bg: "#0b0b12", containerBg: "#161622", accent: "#ffaa00", titleColor: "#ffaa00", btnGradient: "linear-gradient(180deg, #ff9900 0%, #cc7700 100%)", btnShadow: "0 4px 10px rgba(255, 153, 0, 0.4)" },
+        { limit: MM_IN_CM, envText: "🌿 현재 위치: 풀밭 속 (cm)", bg: "#081a0e", containerBg: "#122b1a", accent: "#4dff88", titleColor: "#4dff88", btnGradient: "linear-gradient(180deg, #2ecc71 0%, #27ae60 100%)", btnShadow: "0 4px 10px rgba(46, 204, 113, 0.4)" },
+        { limit: MM_IN_M, envText: "🏢 현재 위치: 도심 빌딩 옥상 (m)", bg: "#181824", containerBg: "#222238", accent: "#00ccff", titleColor: "#00ccff", btnGradient: "linear-gradient(180deg, #3498db 0%, #2980b9 100%)", btnShadow: "0 4px 10px rgba(52, 152, 219, 0.4)" },
+        { limit: MM_IN_KM, envText: "☁️ 현재 위치: 구름 위 상공 (km)", bg: "#0f2038", containerBg: "#1a365d", accent: "#70d6ff", titleColor: "#70d6ff", btnGradient: "linear-gradient(180deg, #00c6ff 0%, #0072ff 100%)", btnShadow: "0 4px 10px rgba(0, 198, 255, 0.4)" },
+        { limit: MM_IN_MM_MEGA, envText: "🌍 현재 위치: 지구 궤도권 (Mm)", bg: "#1e0f38", containerBg: "#2d1a58", accent: "#a670ff", titleColor: "#c199ff", btnGradient: "linear-gradient(180deg, #9b59b6 0%, #8e44ad 100%)", btnShadow: "0 4px 10px rgba(155, 89, 182, 0.4)" },
+        { limit: MM_IN_LD, envText: "🌕 현재 위치: 달 도착 지점 (LD)", bg: "#25123a", containerBg: "#3b1a58", accent: "#d270ff", titleColor: "#e599ff", btnGradient: "linear-gradient(180deg, #a855f7 0%, #7e22ce 100%)", btnShadow: "0 4px 10px rgba(168, 85, 247, 0.4)" },
+        { limit: MM_IN_GM_GIGA, envText: "🛰️ 현재 위치: 근지구 심우주 (Gm)", bg: "#2a0f38", containerBg: "#431a58", accent: "#e070ff", titleColor: "#ed99ff", btnGradient: "linear-gradient(180deg, #c084fc 0%, #9333ea 100%)", btnShadow: "0 4px 10px rgba(192, 132, 252, 0.4)" },
+        { limit: MM_IN_TM_TERA, envText: "🪐 현재 위치: 외행성 탐사권 (Tm)", bg: "#35122e", containerBg: "#501a45", accent: "#ff70d2", titleColor: "#ff99e2", btnGradient: "linear-gradient(180deg, #ec4899 0%, #be185d 100%)", btnShadow: "0 4px 10px rgba(236, 72, 153, 0.4)" },
+        { limit: MM_IN_AU, envText: "☀️ 현재 위치: 태양계 중심권 (AU)", bg: "#381a0f", containerBg: "#582a1a", accent: "#ff7043", titleColor: "#ff9e80", btnGradient: "linear-gradient(180deg, #f97316 0%, #c2410c 100%)", btnShadow: "0 4px 10px rgba(249, 115, 22, 0.4)" },
+        { limit: MM_IN_LY, envText: "🌌 현재 위치: 무한 우주 공간 (광년)", bg: "#050518", containerBg: "#0d0d36", accent: "#bd00ff", titleColor: "#e066ff", btnGradient: "linear-gradient(180deg, #d946ef 0%, #a21caf 100%)", btnShadow: "0 4px 10px rgba(217, 70, 239, 0.4)" },
+        { limit: MM_IN_PC, envText: "✨ 현재 위치: 은하계 중심 (파섹)", bg: "#1a0022", containerBg: "#330047", accent: "#ff007f", titleColor: "#ff66b2", btnGradient: "linear-gradient(180deg, #f43f5e 0%, #be123c 100%)", btnShadow: "0 4px 10px rgba(244, 63, 94, 0.4)" },
+        { limit: MM_IN_UNIVERSE, envText: "👑 현재 위치: 관측 가능한 우주의 끝", bg: "#1f1900", containerBg: "#3a3000", accent: "#ffe600", titleColor: "#fff275", btnGradient: "linear-gradient(180deg, #eab308 0%, #a16207 100%)", btnShadow: "0 4px 10px rgba(234, 179, 8, 0.4)" }
+    ];
+
+    const unitTiers = [
+        { limit: MM_IN_CM, msg: "⚡ [cm 진입] 종현이: \"드디어 땅바닥을 뚫고 풀밭 위로 올라왔다!\"" },
+        { limit: MM_IN_M, msg: "🔥 [m 진입] 종현이: \"빌딩 높이를 넘어섰다! 도시 전체가 내 아래에 있다!!\"" },
+        { limit: MM_IN_KM, msg: "🚀 [km 진입] 종현이: \"구름을 뚫고 상공으로 뻗어 나간다!!\"" },
+        { limit: MM_IN_MM_MEGA, msg: "🌐 [Mm 진입] 종현이: \"지구 지름 급의 거대한 성장이 시작됐다!!\"" },
+        { limit: MM_IN_LD, msg: "🌕 [LD 진입] 종현이: \"지구에서 달까지 표면에 직접 닿았다!!\"" },
+        { limit: MM_IN_GM_GIGA, msg: "🛰️ [Gm 진입] 종현이: \"지구-달 시스템을 완전히 벗어나 우주로 확대된다!!\"" },
+        { limit: MM_IN_TM_TERA, msg: "🪐 [Tm 진입] 종현이: \"토성과 목성의 궤도 영역까지 직선 돌파!!\"" },
+        { limit: MM_IN_AU, msg: "☀️ [AU 진입] 종현이: \"지구에서 태양까지 닿는 압도적 거리 달성!!\"" },
+        { limit: MM_IN_LY, msg: "🌌 [광년 진입] 종현이: \"태양계를 넘어 무한한 우주의 영역에 도달했다!!\"" },
+        { limit: MM_IN_PC, msg: "✨ [파섹 진입] 종현이: \"은하계의 중심까지 찬란하게 뻗어 올라간다!\"" },
+        { limit: MM_IN_UNIVERSE, msg: "👑 [우주의 끝 진입] 종현이: \"전 우주를 덮어버린 창조주의 영역에 도달했다!!\"" }
+    ];
+    let currentTierIndex = 0;
+
+    const lengthDisplay = document.getElementById('lengthDisplay');
+    const statsDisplay = document.getElementById('statsDisplay');
+    const fleshBar = document.getElementById('fleshBar');
+    const clickBtn = document.getElementById('clickBtn');
+    const shopContainer = document.getElementById('shopContainer');
+    const celebrationOverlay = document.getElementById('celebrationOverlay');
+    const celebrationMsg = document.getElementById('celebrationMsg');
+    const gameContainer = document.getElementById('gameContainer');
+    const mainTitle = document.getElementById('mainTitle');
+    const startSubmsg = document.getElementById('startSubmsg');
+    const envTag = document.getElementById('envTag');
+    const celebrationBox = document.getElementById('celebrationBox');
+    const celebrationBtn = document.getElementById('celebrationBtn');
+    const feverStatus = document.getElementById('feverStatus');
+    const barContainer = document.getElementById('barContainer');
+
+    function saveGame() {
+        const saveData = {
+            lengthInMm: lengthInMm,
+            hasStarted: hasStarted,
+            currentTierIndex: currentTierIndex,
+            clickCount: clickCount,
+            upgradesData: upgrades.map(u => ({ id: u.id, count: u.count, cost: u.cost }))
+        };
+        localStorage.setItem('JonghyunGameSave', JSON.stringify(saveData));
+    }
+
+    function loadGame() {
+        const saved = localStorage.getItem('JonghyunGameSave');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                if (data.lengthInMm !== undefined) lengthInMm = data.lengthInMm;
+                if (data.hasStarted !== undefined) hasStarted = data.hasStarted;
+                if (data.currentTierIndex !== undefined) currentTierIndex = data.currentTierIndex;
+                if (data.clickCount !== undefined) clickCount = data.clickCount;
+                if (data.upgradesData) {
+                    data.upgradesData.forEach(savedItem => {
+                        const target = upgrades.find(u => u.id === savedItem.id);
+                        if (target) {
+                            target.count = savedItem.count;
+                            target.cost = savedItem.cost;
+                        }
+                    });
+                }
+            } catch(e) {}
+        }
+    }
+
+    function formatLength(mm) {
+        if (!hasStarted) return "없음";
+        if (!isFinite(mm)) return "무한대";
+        if (mm <= 0) return "없음";
+        if (mm < MM_IN_CM) return mm.toFixed(1) + " mm";
+        if (mm < MM_IN_M) return (mm / MM_IN_CM).toFixed(2) + " cm";
+        if (mm < MM_IN_KM) return (mm / MM_IN_M).toFixed(2) + " m";
+        if (mm < MM_IN_MM_MEGA) return (mm / MM_IN_KM).toFixed(2) + " km";
+        if (mm < MM_IN_LD) return (mm / MM_IN_MM_MEGA).toFixed(2) + " Mm";
+        if (mm < MM_IN_GM_GIGA) return (mm / MM_IN_LD).toFixed(2) + " LD";
+        if (mm < MM_IN_TM_TERA) return (mm / MM_IN_GM_GIGA).toFixed(2) + " Gm";
+        if (mm < MM_IN_AU) return (mm / MM_IN_TM_TERA).toFixed(2) + " Tm";
+        if (mm < MM_IN_LY) return (mm / MM_IN_AU).toFixed(2) + " AU";
+        if (mm < MM_IN_PC) return (mm / MM_IN_LY).toFixed(2) + " 광년";
+        if (mm < MM_IN_UNIVERSE) return (mm / MM_IN_PC).toFixed(2) + " pc";
+        return (mm / MM_IN_UNIVERSE).toFixed(2) + " 관측가능우주";
+    }
+
+    function updateTheme(mm) {
+        if (!hasStarted) {
+            document.body.classList.add('white-theme');
+            document.body.style.backgroundColor = whiteTheme.bg;
+            document.body.style.color = whiteTheme.textColor;
+
+            gameContainer.style.background = whiteTheme.containerBg;
+            gameContainer.style.borderColor = "#d2d2d7";
+            gameContainer.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.08)";
+            
+            mainTitle.style.color = whiteTheme.titleColor;
+            envTag.innerText = whiteTheme.envText;
+            envTag.style.color = "#6e6e73";
+
+            lengthDisplay.style.color = whiteTheme.lengthColor;
+            statsDisplay.style.color = whiteTheme.statsColor;
+
+            barContainer.style.background = whiteTheme.barBg;
+            barContainer.style.borderColor = whiteTheme.barBorder;
+
+            if (!isFever) {
+                clickBtn.style.background = whiteTheme.btnGradient;
+                clickBtn.style.boxShadow = whiteTheme.btnShadow;
+            }
+
+            celebrationBox.style.background = "#ffffff";
+            celebrationBox.style.borderColor = whiteTheme.accent;
+            celebrationBox.style.boxShadow = "0 10px 30px rgba(0, 0, 0, 0.2)";
+            celebrationBtn.style.background = whiteTheme.accent;
+
+            const shopBtns = document.querySelectorAll('.upgrade-btn:not(.locked)');
+            shopBtns.forEach(btn => {
+                btn.style.background = whiteTheme.shopBg;
+                btn.style.borderColor = whiteTheme.accent;
+                btn.style.color = whiteTheme.textColor;
+            });
+
+            const subs = document.querySelectorAll('.upgrade-btn:not(.locked) .upgrade-sub');
+            subs.forEach(el => el.style.color = whiteTheme.accent);
+
+            return;
+        }
+
+        document.body.classList.remove('white-theme');
+        document.body.style.color = "#ffffff";
+
+        let currentTheme = themeSettings[0];
+        for (let i = themeSettings.length - 1; i >= 0; i--) {
+            if (mm >= themeSettings[i].limit) {
+                currentTheme = themeSettings[i];
+                break;
+            }
+        }
+
+        document.body.style.backgroundColor = currentTheme.bg;
+        gameContainer.style.background = currentTheme.containerBg;
+        gameContainer.style.borderColor = isFever ? "#ff0055" : currentTheme.accent;
+        gameContainer.style.boxShadow = isFever ? "0 0 30px #ff0055" : `0 0 20px ${currentTheme.accent}55`;
+        
+        mainTitle.style.color = currentTheme.titleColor;
+        envTag.innerText = currentTheme.envText;
+        envTag.style.color = currentTheme.accent;
+
+        lengthDisplay.style.color = "#ffcc00";
+        statsDisplay.style.color = currentTheme.accent;
+
+        barContainer.style.background = "#0a0a10";
+        barContainer.style.borderColor = "#333333";
+
+        if (!isFever) {
+            clickBtn.style.background = currentTheme.btnGradient;
+            clickBtn.style.boxShadow = currentTheme.btnShadow;
+        }
+
+        celebrationBox.style.background = "#1e1e2f";
+        celebrationBox.style.borderColor = currentTheme.accent;
+        celebrationBox.style.boxShadow = `0 0 30px ${currentTheme.accent}`;
+        celebrationBtn.style.background = currentTheme.accent;
+
+        const shopBtns = document.querySelectorAll('.upgrade-btn:not(.locked)');
+        shopBtns.forEach(btn => {
+            btn.style.background = "#222233";
+            btn.style.borderColor = currentTheme.accent;
+            btn.style.color = "#ffffff";
+        });
+
+        const subs = document.querySelectorAll('.upgrade-btn:not(.locked) .upgrade-sub');
+        subs.forEach(el => el.style.color = currentTheme.accent);
+    }
+
+    function checkUnitUpgrade(mm) {
+        while (currentTierIndex < unitTiers.length && mm >= unitTiers[currentTierIndex].limit) {
+            showCelebration(unitTiers[currentTierIndex].msg);
+            currentTierIndex++;
+        }
+    }
+
+    function showCelebration(message) {
+        celebrationMsg.innerText = message;
+        celebrationOverlay.classList.add('active');
+    }
+
+    function closeCelebration() {
+        celebrationOverlay.classList.remove('active');
+    }
+
+    function triggerFever() {
+        isFever = true;
+        feverTimeLeft = 5;
+        clickBtn.classList.add('fever-active');
+        
+        if (feverTimer) clearInterval(feverTimer);
+        
+        feverTimer = setInterval(() => {
+            feverTimeLeft--;
+            if (feverTimeLeft <= 0) {
+                clearInterval(feverTimer);
+                isFever = false;
+                clickCount = 0;
+                clickBtn.classList.remove('fever-active');
+                updateUI();
+            } else {
+                updateUI();
+            }
+        }, 1000);
+    }
+
+    function getClickPower() {
+        let total = baseClickGrowth;
+        upgrades.forEach(item => {
+            if (item.type === 'click') total += item.value * item.count;
+        });
+        return isFever ? total * 1.5 : total;
+    }
+
+    function getAutoPower() {
+        let total = 0;
+        upgrades.forEach(item => {
+            if (item.type === 'auto') total += item.value * item.count;
+        });
+        return isFever ? total * 1.5 : total;
+    }
+
+    function initShop() {
+        shopContainer.innerHTML = '';
+        upgrades.forEach((item, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'upgrade-btn';
+            btn.id = `upg-${index}`;
+            btn.onclick = () => buyUpgrade(index);
+            shopContainer.appendChild(btn);
+        });
+    }
+
+    function doClick() {
+        if (!hasStarted) {
+            hasStarted = true;
+        }
+
+        if (!isFever) {
+            clickCount++;
+            if (clickCount >= 5000) {
+                triggerFever();
+            }
+        }
+
+        lengthInMm += getClickPower();
+        checkUnitUpgrade(lengthInMm);
+        updateUI();
+        saveGame();
+    }
+
+    function buyUpgrade(index) {
+        const item = upgrades[index];
+        if (lengthInMm >= item.cost) {
+            lengthInMm -= item.cost;
+            item.count++;
+            
+            const growthRate = index < 10 ? 1.15 : 1.25;
+            item.cost = Math.floor(item.cost * growthRate);
+            
+            updateUI();
+            saveGame();
+        }
+    }
+
+    function updateUI() {
+        if (!hasStarted) {
+            mainTitle.innerText = "종현이 성기 키우기에 오신것을 환영합니다";
+            startSubmsg.style.display = "block";
+            lengthDisplay.innerText = "없음";
+        } else {
+            mainTitle.innerText = "종현이 성기 키우기";
+            startSubmsg.style.display = "none";
+            lengthDisplay.innerText = formatLength(lengthInMm);
+        }
+        
+        const clickPwr = getClickPower();
+        const autoPwr = getAutoPower();
+        statsDisplay.innerText = `(클릭당: +${formatLength(clickPwr)} | 초당: +${formatLength(autoPwr)})`;
+
+        if (isFever) {
+            feverStatus.innerText = `🔥 피버 폭주 모드! (수입 1.5배) [ 남은시간: ${feverTimeLeft}초 ]`;
+            feverStatus.style.color = "#ff0055";
+        } else {
+            feverStatus.innerText = `⚡ 피버 충전 중... [ ${clickCount} / 5000 ]`;
+            feverStatus.style.color = "#ff2d55";
+        }
+
+        const maxBarHeight = 238;
+        const calculatedHeight = Math.min(maxBarHeight, Math.max(4, Math.log10(lengthInMm + 1) * 20));
+        fleshBar.style.height = `${calculatedHeight}px`;
+
+        upgrades.forEach((item, index) => {
+            const btn = document.getElementById(`upg-${index}`);
+            if (btn) {
+                const isAffordable = lengthInMm >= item.cost;
+                btn.disabled = !isAffordable;
+                
+                const effectText = item.type === 'click' 
+                    ? `+ 클릭당 ${formatLength(item.value)}` 
+                    : `+ 초당 ${formatLength(item.value)}`;
+
+                if (!isAffordable) {
+                    btn.className = 'upgrade-btn locked';
+                    btn.innerHTML = `
+                        <div class="upgrade-info">
+                            <span>🔒 업그레이드 #${item.id} [보유: ${item.count}]</span>
+                            <span class="upgrade-sub">${effectText}</span>
+                        </div>
+                        <span>🔒 ${formatLength(item.cost)}</span>
+                    `;
+                } else {
+                    btn.className = 'upgrade-btn';
+                    btn.innerHTML = `
+                        <div class="upgrade-info">
+                            <span>🔓 업그레이드 #${item.id} [보유: ${item.count}]</span>
+                            <span class="upgrade-sub">${effectText}</span>
+                        </div>
+                        <span>${formatLength(item.cost)}</span>
+                    `;
+                }
+            }
+        });
+
+        updateTheme(lengthInMm);
+    }
+
+    let isTouch = false;
+
+    clickBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        isTouch = true;
+        doClick();
+    }, { passive: false });
+
+    clickBtn.addEventListener('mousedown', (e) => {
+        if (isTouch) {
+            isTouch = false;
+            return;
+        }
+        doClick();
+    });
+
+    setInterval(() => {
+        const autoPwr = getAutoPower();
+        if (autoPwr > 0) {
+            if (!hasStarted) hasStarted = true;
+            lengthInMm += autoPwr / 10;
+            checkUnitUpgrade(lengthInMm);
+            updateUI();
+        }
+    }, 100);
+
+    initShop();
+    loadGame();
+    updateUI();
+</script>
+
+</body>
+</html>
